@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>Sports Day</title>
+    <link rel="stylesheet" href="style.css">
+<body>
+
+<h1>Sports Day Events</h1>
+
+<table id="eventsTable">
+    <tr>
+        <th>Event ID</th>
+        <th>Event Name</th>
+        <th>Category</th>
+        <th>Date/Time</th>
+        <th>Venue</th>
+        <th>Fee</th>
+        <th>Status</th>
+    </tr>
+    <tr>
+        <td>E1</td>
+        <td>Marchpast</td>
+        <td>Compulsory</td>
+        <td>June 12th / 9am</td>
+        <td>Big Ground</td>
+        <td>Free</td>
+        <td>Open</td>
+    </tr>
+    <tr>
+        <td>E2</td>
+        <td>Relay (100m)</td>
+        <td>Optional</td>
+        <td>June 12th / 10am</td>
+        <td>Big Ground</td>
+        <td>200/-</td>
+        <td>Closed</td>
+    </tr>
+    <tr>
+        <td>E3</td>
+        <td>200m</td>
+        <td>Optional</td>
+        <td>June 12th / 9am</td>
+        <td>Big Ground</td>
+        <td>250/-</td>
+        <td>Open</td>
+    </tr>
+</table>
+
+<h2>Register for Event</h2>
+
+<form id="registrationForm">
+    <label for="name">Name:</label>
+    <input type="text" id="name"><br>
+
+    <label for="reg">Register Number:</label>
+    <input type="text" id="reg"><br>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email"><br>
+
+    <label for="mobile">Mobile Number:</label>
+    <input type="tel" id="mobile" maxlength="10"><br>
+
+    <label for="yr">Year of Study:</label>
+    <input type="number" id="yr"><br>
+
+    <label for="department">Department:</label>
+    <input type="text" id="department"><br>
+
+    <label for="ptype">Participation Type:</label>
+    <select id="ptype">
+        <option value="optional">Optional</option>
+        <option value="compulsory">Compulsory</option>
+    </select><br>
+
+    <label for="event">Event Selection:</label>
+    <select id="event">
+        <option value="Relay (100m)" disabled>Relay (100m) - Closed</option>
+        <option value="Marchpast">Marchpast</option>
+        <option value="200m">200m</option>
+    </select><br>
+
+    <label for="team">Team Name:</label>
+    <input type="text" id="team"><br>
+
+    <label for="tsize">Team Size:</label>
+    <input type="number" id="tsize"><br>
+
+    <button type="button" onclick="registerProject()">Register</button>
+</form>
+
+<h2>Registered Participants</h2>
+<table id="registrationTable">
+    <tr>
+        <th>Name</th>
+        <th>Register No</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Year</th>
+        <th>Department</th>
+        <th>Event</th>
+        <th>Participation Type</th>
+        <th>Team Name</th>
+        <th>Team Size</th>
+    </tr>
+</table>
+
+<script>
+function validateForm() {
+    var name = document.getElementById("name").value.trim();
+    var reg = document.getElementById("reg").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var mobile = document.getElementById("mobile").value.trim();
+    var yr = document.getElementById("yr").value.trim();
+    var department = document.getElementById("department").value.trim();
+    var event = document.getElementById("event").value;
+    var ptype = document.getElementById("ptype").value;
+    var team = document.getElementById("team").value.trim();
+    var tsize = document.getElementById("tsize").value.trim();
+
+    if (!name) { alert("Enter student Name"); return false; }
+    if (!reg) { alert("Enter Register No."); return false; }
+    if (!email || !email.includes("@")) { alert("Enter a valid Email"); return false; }
+    if (!mobile || !/^\d{10}$/.test(mobile)) { alert("Enter a valid 10-digit Mobile Number"); return false; }
+    if (!yr) { alert("Enter Year of Study"); return false; }
+    if (!department) { alert("Enter Department"); return false; }
+    if (!event) { alert("Select an Event"); return false; }
+    if (!team) { alert("Enter Team Name"); return false; }
+    if (!tsize) { alert("Enter Team Size"); return false; }
+    if (tsize < 2 || tsize > 6) { alert("Team size must be between 2-6"); return false; }
+    if (yr<1||yr>4){alert("YEar between 1 &4")}
+    return true;
+}
+
+function registerProject() {
+    if (!validateForm()) return;
+
+    var name = document.getElementById("name").value.trim();
+    var reg = document.getElementById("reg").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var mobile = document.getElementById("mobile").value.trim();
+    var yr = document.getElementById("yr").value.trim();
+    var department = document.getElementById("department").value.trim();
+    var event = document.getElementById("event").value;
+    var ptype = document.getElementById("ptype").value;
+    var team = document.getElementById("team").value.trim();
+    var tsize = document.getElementById("tsize").value.trim();
+
+    var table = document.getElementById("registrationTable");
+
+    // Check for duplicate registration
+    for (var i = 1; i < table.rows.length; i++) {
+        var rowReg = table.rows[i].cells[1].innerText;
+        var rowEvent = table.rows[i].cells[6].innerText;
+        if (rowReg === reg && rowEvent === event) {
+            alert("Duplicate registration for this event!");
+            return;
+        }
+    }
+
+    var row = table.insertRow();
+    row.insertCell(0).innerText = name;
+    row.insertCell(1).innerText = reg;
+    row.insertCell(2).innerText = email;
+    row.insertCell(3).innerText = mobile;
+    row.insertCell(4).innerText = yr;
+    row.insertCell(5).innerText = department;
+    row.insertCell(6).innerText = event;
+    row.insertCell(7).innerText = ptype;
+    row.insertCell(8).innerText = team;
+    row.insertCell(9).innerText = tsize;
+
+    alert("Registration successful!");
+
+    // Reset the form
+    document.getElementById("registrationForm").reset();
+}
+</script>
+
+</body>
+</html>
